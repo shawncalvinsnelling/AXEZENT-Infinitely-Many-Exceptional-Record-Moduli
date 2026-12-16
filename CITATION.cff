@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for mathematical results and the versioned repository for code and data."
+type: software
+title: "Infinitely many exceptional record moduli for magic squares of squares — verification code and data"
+authors:
+  - family-names: Snelling
+    given-names: Shawn Calvin
+    affiliation: AXEZENT AI Research
+version: "1.0.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli"
+url: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Infinitely many exceptional record moduli for magic squares of squares"
+  authors:
+    - family-names: Snelling
+      given-names: Shawn Calvin
+      affiliation: AXEZENT AI Research
+  year: 2026
+  version: "1.0.0"
+  notes: "AI-assisted preprint for review."
+  url: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.0"

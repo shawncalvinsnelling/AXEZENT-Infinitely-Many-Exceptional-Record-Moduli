@@ -3,6 +3,8 @@
 **Shawn Calvin Snelling · AXEZENT AI Research**  
 Preprint for review · AI-assisted mathematics and code · Priority unverified
 
+[Paper (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Citation](CITATION.cff) · [Release v1.0.0](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.0) · [Review discussion](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/issues/1) · [Automated checks](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/actions/workflows/verify.yml)
+
 [Read the argument](manuscript.md) · [Inspect the counts](counts.csv) · [Check the calculation](verify.py) · [Cain’s paper, pp. 13–14](https://arxiv.org/abs/1908.03236v2)
 
 How often does a modulus admit more distinct magic squares of square residues than every smaller modulus? Cain’s Conjecture 9.2 proposes a particular prime family with seven exceptions. His own table includes 486, which is absent from that exception list. This draft asks whether **any finite list of exceptions** could suffice.

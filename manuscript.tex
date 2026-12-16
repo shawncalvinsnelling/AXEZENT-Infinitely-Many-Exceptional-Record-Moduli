@@ -1,0 +1,149 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt,headsep=17pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{sea}{HTML}{076960}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
+pdftitle={Infinitely many exceptional record moduli for magic squares of squares},
+pdfauthor={Shawn Calvin Snelling},pdfsubject={Research preprint, version 1.0.0}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}AXEZENT AI RESEARCH}
+\fancyhead[R]{\sffamily\small\color{ink}Number theory \enspace / \enspace Preprint 1.0.0}
+\fancyfoot[L]{\sffamily\small\color{ink}Shawn Calvin Snelling \enspace / \enspace 16 December 2026}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\par\vspace{6pt}{\color{sea}\large\sffamily\bfseries #1}\par}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#2}{pg#1}{\color{ink}\LARGE\sffamily\bfseries #1\enspace #2\par}\vspace{4pt}}
+\newcommand{\repo}{https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Result and scope}{overview}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont Infinitely many exceptional record\\moduli for magic squares of squares\par}
+\vspace{6pt}
+{\large Shawn Calvin Snelling}\quad{\color{sea}AXEZENT AI Research}\par
+{\small Research preprint for independent review \enspace$\cdot$\enspace \href{\repo/tree/v1.0.0}{Versioned data and code}}\par
+\topic{Abstract}
+We count $3\times3$ magic squares whose entries are nine distinct square residues modulo $n$. Cain's Conjecture 9.2 [1] predicts that, apart from seven exceptions, each new record occurs at $2p$ with $p$ prime and $p\equiv1\pmod4$. We obtain exact counts for $3^k$ and $2\cdot3^k$. Comparing their growth with upper bounds at $2p$ rules out any finite exception list under three counting conventions. Separately, an exhaustive computation certifies a record at $1458$. The classical question over the integers remains open in this work.
+\topic{1\quad What constitutes a record?}
+Let $R(n)$ be one of the counts defined on page 2. A strict record occurs when $R(n)>R(m)$ for every $2\le m<n$. Write $\mathcal P=\{2p:p\text{ prime},\ p\equiv1\bmod4\}$. Cain's table already includes $486$, absent from his exception list. The question here is whether finitely many changes to the list could suffice.
+
+\textbf{Theorem.} For each count $R=A,B,C$, infinitely many strict records lie outside $\mathcal P$. For $k\ge1$, set $T_k=\{k-1,k-3,\ldots\}\cap\Z_{>0}$. Then
+\begin{align}
+ R(2\cdot3^k)&=\sum_{t\in T_k}(3^t-3)^2,\\
+ R(3^k)&=\tfrac18\sum_{t\in T_k}(3^t-3)(3^t-5).
+\end{align}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $3^k$ & $R(3^k)$ & $2\cdot3^k$ & $R(2\cdot3^k)$\\\midrule
+3&27&3&54&36\\
+4&81&66&162&576\\
+5&243&744&486&6,120\\
+6&729&7,206&1,458&58,176\\\bottomrule
+\end{tabular}
+\end{center}
+The proof of infinitude does not require the table. It does not assert that every doubled power of three is a record.
+\newpage
+\heading{2}{Counting conventions and reduction}
+A square residue may be zero. Require a common sum $s$ on all rows, columns and both principal diagonals. Regard the eight rotations and reflections as equivalent throughout. Write $E(n)=\{d^2\bmod n:d\mid n,\ d>0\}$.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $A(n)$ also identifies global scalings by $u^2$ for units $u$ modulo $n$.
+\item $B(n)$ restricts centers to $E(n)$, counting each center once without further scaling. This models the unordered pairs in Algorithm 8.1 of [1].
+\item $C(n)$ counts once per positive divisor, retaining repeated centers. This addresses a literal divisor loop even when it overcounts.
+\end{itemize}
+We have $A(n)\le B(n)\le C(n)$. For a center $r^2$, put $d=\gcd(r,n)$. Choose a unit $u\equiv r/d\bmod n/d$, taking $u\equiv1$ at primes of $n$ absent from $n/d$ by the Chinese remainder theorem. Multiplying by $u^{-2}$ gives center $d^2$.
+
+Allowing any unit that relates two square arrays gives the same classes. In a nonzero component modulo $p^k$ choose an entry of least valuation $v$. Cancelling $p^v$ in the relation between two squares shows the multiplier is a unit square modulo $p^{k-v}$. A lift of that square acts identically on every entry in that component. Zero components impose no restriction. Combine the roots by the Chinese remainder theorem.
+\topic{Center and offsets}
+If $e$ is the center, summing the four lines through it yields $4s=3s+3e$, so $s=3e$ in every modulus. Choosing upper corners $e+a,e+b$ gives the array
+\[
+ e+\begin{pmatrix}a&-a-b&b\\ b-a&0&a-b\\-b&a+b&-a\end{pmatrix},
+\]
+where $e$ is added to each cell. The nine offsets $ia+jb$ for $i,j\in\{-1,0,1\}$ must be distinct. The dihedral action interchanges and independently changes signs of $a,b$. Its orbits on valid arrays have size eight and unique representatives $0<b<a<n/2$.
+\topic{Descent at three}
+Modulo 3 the only squares are 0 and 1. Opposite cells sum to $2e$, forcing all cells to equal $e$ modulo 3. If $3\mid e$, every cell is a square divisible by 3, hence divisible by 9 at precision at least two. Dividing by 9 gives a square array modulo $3^{k-2}$, possibly with repetitions. At precision one or two the component vanishes. If $e\equiv1\bmod3$, every entry congruent to 1 is a square at all higher precisions by simple-root lifting.
+\newpage
+\heading{3}{Exact enumeration of the two families}
+A center zero modulo $3^k$ forces the whole component to vanish by descent, leaving at most two distinct entries. Otherwise write its valuation as $2j<k$. Descent shows that $a,b$ must be multiples of $3^{2j+1}$. This suffices for the square condition since division by $3^{2j}$ leaves every entry congruent to 1 modulo 3. Modulo 2 both residues are squares.
+
+For $2\cdot3^k$, each valuation gives one center per parity in $E(n)$, represented by divisors $3^j$ and $2\cdot3^j$. For $3^k$ there is only the first. A multiplier fixing the center equals 1 modulo $3^{k-2j}$, so it fixes all entries; it also fixes their parities. Distinct valuations and parities cannot be identified. The extra divisors giving zero in the 3-component contribute nothing. Thus all three counts agree.
+\topic{Doubled family}
+Put $h=3^{k-2j-1}$. Cancel the common factor $3^{2j+1}$ in the offset distinctness test, leaving modulus $2h$. If $h=1$ no array works. Otherwise, reuse $a,b$ for the reduced offsets, with $0<b<a<h$. The sign classes of $a,b,a+b,a-b$ must be distinct and avoid $0,h$. Pairwise comparison yields the following exclusions.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Equation & $a+b=h$ & $a=2b$ & $2a+b=2h$ & $a+2b=2h$\\
+\midrule
+Pairs & $(h-1)/2$ & $(h-1)/2$ & $h/3-1$ & $(h-3)/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last two columns use $2h/3<a<h$ and $h/2<b<2h/3$, respectively. The first two lines meet at $(2h/3,h/3)$. Other intersections require a boundary point, even $h$, or $5\mid h$. Subtracting the union from $\binom{h-1}{2}$ gives $(h-3)^2/2$. Two parities supply (1).
+\topic{Odd family}
+For modulus $h\ge3$, take $0<b<a\le(h-1)/2$. The forbidden lines $a=2b$, $2a+b=h$, $a+2b=h$ contain, respectively,
+\[
+ \lfloor h/4\rfloor,\qquad (h-1)/2-h/3,\qquad h/3-1-\lfloor h/4\rfloor
+\]
+pairs. They are disjoint because an overlap requires $a=b$, $4\mid h$ or $5\mid h$. Subtracting from $\binom{(h-1)/2}{2}$ gives $(h-3)(h-5)/8$. Again $h=1$ contributes zero. Summing gives (2).
+\newpage
+\heading{4}{Bounds for the proposed prime family}
+Let $p\equiv1\bmod4$ be prime and let $\chi$ be the quadratic character on $\F_p$, with $\chi(0)=0$. At $2p$ the divisors give centers $1,4,p^2,0$. Modulo $p$ normalize 4 to 1 by a square multiplier preserving parity. Thus there are two center types, 0 and 1, each with two parities. For each type, four lifts of each ordered pair and two parities cancel the factor eight from orientation.
+\topic{A direct bound for scaling classes}
+For center 1 put $D=\{a:1+a,1-a\text{ are squares in }\F_p\}$. Away from $\pm1$ its indicator is $(1+\chi(1+a))(1+\chi(1-a))/4$. Over the full field the linear character sums vanish and $\sum_a\chi(1-a^2)=-1$. Restoring at most two endpoints gives $|D|\le p/4+2$. Both offsets lie in $D$.
+
+For center 0, $a$ is a nonzero square modulo $p$, since $a=0$ there forces $a=-a$ modulo $2p$. Scale $a$ to 1. At most $8p$ ordered possibilities remain including parities. Consequently
+\[
+ A(2p)\le (p/4+2)^2+8p=(2p)^2/64+O(p).
+\]
+\topic{A frequency bound when redundant scalings remain}
+For center 0 all of $a,b,a+b,a-b$ are nonzero squares modulo $p$ by the same opposite-pair test. For fixed $a$, the ratio $x=b/a$ requires $x,1+x,1-x$ to be squares. Its count is bounded above by
+\[
+ \tfrac18\sum_{x\in\F_p}(1+\chi(x))(1+\chi(1+x))(1+\chi(1-x))
+ =p/8+O(\sqrt p).
+\]
+Indeed the quadratic terms have sums of magnitude one and the squarefree cubic has character sum of magnitude at most $2\sqrt p$ by the Weil bound [2]. Multiplying by $(p-1)/2$ gives at most $p^2/16+O(p^{3/2})$ pairs.
+
+For center 1 write $f=1_D$. Requiring the additional square $1+a+b$ bounds the count by
+\[
+ \tfrac12 |D|^2+\tfrac12 |D|+
+ \tfrac12\sum_{a,b\in\F_p} f(a)f(b)\chi(1+a+b).
+\]
+The middle term allows $1+a+b=0$. With $\widehat f(r)=\sum_x f(x)e^{-2\pi irx/p}$, Fourier inversion and the Gauss sum bound give an absolute bound on the double sum of $\sqrt p\sum_r|\widehat f(r)|^2/p=\sqrt p\,|D|$ by Parseval. This type contributes at most $p^2/32+O(p^{3/2})$. Hence
+\begin{equation}
+ B(2p)=C(2p)\le 3(2p)^2/128+O(p^{3/2}).
+\end{equation}
+\newpage
+\heading{5}{From growth to strict records}
+Take $X=2\cdot3^k$ with $k\ge2$. The first term of (1) gives
+\[
+ R(X)\ge(3^{k-1}-3)^2=X^2/36-X+9.
+\]
+By (3) and $A\le B\le C$, the maximum over the proposed prime family through $X$ is at most $3X^2/128+O(X^{3/2})$. Since $1/36>3/128$, the value at $X$ eventually exceeds this bound and the values on any fixed finite list of exceptions.
+
+Choose the least index attaining the maximum among all moduli from 2 through $X$. It is a strict record and lies outside both the proposed family and the fixed list. As the list was arbitrary, this proves infinitude. \hfill$\square$
+
+The main terms of (1) and (2) form geometric sums of ratio $1/81$, because $t$ decreases by two. The other terms total $O(3^k)$. Consequently
+\[
+ \lim_{k\to\infty}\frac{R(2\cdot3^k)}{(2\cdot3^k)^2}=\frac9{320},
+ \qquad
+ \lim_{k\to\infty}\frac{R(3^k)}{(3^k)^2}=\frac9{640}.
+\]
+These are growth constants for counts along subsequences. They do not measure the density of record indices.
+\topic{Finite certificate for 1458}
+At $1458=2\cdot3^6$, equation (1) gives $240^2+24^2+0^2=58{,}176$. For all $2\le n<1458$ the maximum of both $B$ and $C$ is $32{,}460$ at $1402$, bounding every earlier $A$ as well. Therefore 1458 is a strict record for all three counts. It lies outside $\mathcal P$ since $729$ is composite.
+
+Run \texttt{python3 verify.py} with \texttt{counts.csv} in the same directory [3]. The script compares corner reconstruction and offset enumeration at every divisor center. Both use the same parameterization. The finite checks cannot establish the asymptotic result on their own.
+\topic{References and disclosure}
+{\small
+[1] O. M. Cain. \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}. \href{https://arxiv.org/abs/1908.03236v2}{arXiv:1908.03236v2} (2019), pp.~13--14, Algorithm 8.1 and Conjecture 9.2.
+
+[2] R. Lidl and H. Niederreiter. \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997. See Theorem 5.41 for the multiplicative character bound.
+
+[3] S. C. Snelling. \href{\repo/tree/v1.0.0}{Research materials, version 1.0.0}. AXEZENT AI Research. The centered differences build on the \href{https://github.com/shawncalvinsnelling/axz-research-atlas/blob/main/PROVED_RESULTS.md}{AXZ Research Atlas}.
+
+OpenAI ChatGPT/Codex assisted with the derivations, writing, programming and computation. Historical priority and independent peer review are unconfirmed.}
+\end{document}
