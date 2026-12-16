@@ -6,10 +6,10 @@ authors:
   - family-names: Snelling
     given-names: Shawn Calvin
     affiliation: AXEZENT AI Research
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-16"
 repository-code: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli"
-url: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.0"
+url: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.1"
 preferred-citation:
   type: unpublished
   title: "Infinitely many exceptional record moduli for magic squares of squares"
@@ -18,6 +18,6 @@ preferred-citation:
       given-names: Shawn Calvin
       affiliation: AXEZENT AI Research
   year: 2026
-  version: "1.0.0"
-  notes: "AI-assisted preprint for review."
-  url: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.0"
+  version: "1.0.1"
+  notes: "Research preprint for independent review."
+  url: "https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.1"

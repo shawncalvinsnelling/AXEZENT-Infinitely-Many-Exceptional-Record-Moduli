@@ -1,37 +1,54 @@
 # Infinitely many exceptional record moduli for magic squares of squares
 
-**Shawn Calvin Snelling · AXEZENT AI Research**  
-Preprint for review · AI-assisted mathematics and code · Priority unverified
+**Shawn Calvin Snelling** · AXEZENT AI Research
 
-[Paper (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Citation](CITATION.cff) · [Release v1.0.0](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.0) · [Review discussion](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/issues/1) · [Automated checks](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/actions/workflows/verify.yml)
+Research preprint · [Version 1.0.1](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.1) · Independent review invited
 
-[Read the argument](manuscript.md) · [Inspect the counts](counts.csv) · [Check the calculation](verify.py) · [Cain’s paper, pp. 13–14](https://arxiv.org/abs/1908.03236v2)
+[Read the PDF](manuscript.pdf) · [Read online](manuscript.md) · [View LaTeX source](manuscript.tex) · [Cite this work](CITATION.cff)
 
-How often does a modulus admit more distinct magic squares of square residues than every smaller modulus? Cain’s Conjecture 9.2 proposes a particular prime family with seven exceptions. His own table includes 486, which is absent from that exception list. This draft asks whether **any finite list of exceptions** could suffice.
+A modulus sets a **strict record** when it admits more magic squares of nine distinct square residues than every smaller modulus, using the same counting rule throughout. [Cain’s Conjecture 9.2](https://arxiv.org/pdf/1908.03236v2#page=14) predicts that, apart from seven exceptions, every record has the form 2p with p prime and p ≡ 1 (mod 4).
 
-The argument gives a negative answer under three specified conventions. It derives exact counts for powers of three and twice powers of three, and compares their growth with the counts for the proposed prime family. The proof of infinitely many exceptional records is analytic. The finite check establishes a specific additional record at 1458.
+Cain’s table includes 486, which is missing from the exception list. **Could any finite list suffice?** This preprint argues that infinitely many records fall outside the proposed family under each of three counting conventions. The classical problem of nine distinct integer squares remains open.
 
-| k | Modulus 3ᵏ | Count | Modulus 2·3ᵏ | Count |
-|---:|---:|---:|---:|---:|
-| 3 | 27 | 3 | 54 | 36 |
-| 4 | 81 | 66 | 162 | 576 |
-| 5 | 243 | 744 | 486 | 6120 |
-| 6 | 729 | 7206 | 1458 | 58176 |
+## Main results
 
-## Reproduce the finite checks
+| Result | Evidence | Paper |
+|---|---|---|
+| Exact counts for 3ᵏ and 2·3ᵏ | Reduction to two offsets and exclusion of collisions | pp. 2–3 |
+| Infinitely many exceptional records | Growth comparison using character sums and Fourier analysis | pp. 4–5 |
+| A strict record at 1458 | 58,176 exceeds the upper bound of 32,460 for every smaller modulus | p. 5 |
 
-Download both adjacent files, or run from this directory with Python 3.9 or later. Only the standard library is used.
+The growth argument does not require every doubled power of three to set a record. Determining which ones do is a separate question.
+
+## Reproduce the finite calculation
+
+Keep [verify.py](verify.py) and [counts.csv](counts.csv) in the same directory. From that directory, run the following command with Python 3.9 or later. The verifier uses only the standard library.
 
 ```sh
 python3 verify.py
 ```
 
-The program compares corner reconstruction with offset enumeration at each divisor center for all 1457 moduli from 2 to 1458. It also checks the CSV and tests both counting formulas. The methods share a mathematical parameterization. Reproduction does not replace independent review of the proofs.
+The [automated checks](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/actions/workflows/verify.yml) compare corner reconstruction with offset enumeration at each divisor center for all 1,457 moduli from 2 through 1458. Both methods use the same parameterization. The checks test the formulas on finite examples and do not establish the result for infinitely many records.
 
-In the CSV, B counts distinct divisor-square centers and C retains repeated centers. Both remove rotations and reflections. They upper-bound the true scaling-orbit count A. All three agree on the two families above. The earlier maximum for B and C is 32460 at 1402, which suffices for the comparison with 58176.
+### Reading the data
 
-## Scope and questions for reviewers
+All three counts identify rotations and reflections. **A** also identifies arrays related by unit-square scaling. The CSV reports **B**, which counts each distinct divisor-square center once, and **C**, which keeps repeated centers. They satisfy A ≤ B ≤ C and agree on both families below.
 
-This concerns modular arithmetic. It leaves open the classical question about nine distinct integer squares. Reviewers are invited to examine the counting convention in Algorithm 8.1, the stabilizer argument, and the frequency estimate. A further question is which individual powers in the doubled family actually set records.
+| k | 3ᵏ | Count | 2·3ᵏ | Count |
+|---:|---:|---:|---:|---:|
+| 3 | 27 | 3 | 54 | 36 |
+| 4 | 81 | 66 | 162 | 576 |
+| 5 | 243 | 744 | 486 | 6,120 |
+| 6 | 729 | 7,206 | 1458 | 58,176 |
 
-ChatGPT/Codex assisted in developing the arguments, writing the manuscript and implementing the calculations. This is a research draft with no claim of journal acceptance or historical priority.
+For smaller moduli, B and C both reach their maximum of 32,460 at 1402. That bounds every earlier A and establishes the comparison for all three counts.
+
+## Independent review
+
+The central interpretive question is how Cain’s scaling convention relates to Algorithm 8.1. The [review discussion](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/issues/1) also invites checks of the stabilizers, collision counts and Fourier bound. Please identify the version and section reviewed.
+
+## Research methods and citation
+
+Shawn Calvin Snelling led the research using AXEZENT’s AI tools, algorithms and research frameworks. AI assistance included mathematical derivations, manuscript preparation and computational verification.
+
+Snelling, Shawn Calvin (2026). *Infinitely many exceptional record moduli for magic squares of squares*. AXEZENT AI Research, [preprint v1.0.1](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.1).

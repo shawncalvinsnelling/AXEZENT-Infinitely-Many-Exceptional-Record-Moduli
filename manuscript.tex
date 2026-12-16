@@ -6,10 +6,10 @@
 \definecolor{sea}{HTML}{076960}
 \usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
 pdftitle={Infinitely many exceptional record moduli for magic squares of squares},
-pdfauthor={Shawn Calvin Snelling},pdfsubject={Research preprint, version 1.0.0}]{hyperref}
+pdfauthor={Shawn Calvin Snelling},pdfsubject={Research preprint, version 1.0.1}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}AXEZENT AI RESEARCH}
-\fancyhead[R]{\sffamily\small\color{ink}Number theory \enspace / \enspace Preprint 1.0.0}
+\fancyhead[R]{\sffamily\small\color{ink}Number theory \enspace / \enspace Preprint 1.0.1}
 \fancyfoot[L]{\sffamily\small\color{ink}Shawn Calvin Snelling \enspace / \enspace 16 December 2026}
 \fancyfoot[R]{\sffamily\small\color{sea}\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
@@ -24,7 +24,7 @@ pdfauthor={Shawn Calvin Snelling},pdfsubject={Research preprint, version 1.0.0}]
 {\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont Infinitely many exceptional record\\moduli for magic squares of squares\par}
 \vspace{6pt}
 {\large Shawn Calvin Snelling}\quad{\color{sea}AXEZENT AI Research}\par
-{\small Research preprint for independent review \enspace$\cdot$\enspace \href{\repo/tree/v1.0.0}{Versioned data and code}}\par
+{\small Research preprint for independent review \enspace$\cdot$\enspace \href{\repo/tree/v1.0.1}{Versioned data and code}}\par
 \topic{Abstract}
 We count $3\times3$ magic squares whose entries are nine distinct square residues modulo $n$. Cain's Conjecture 9.2 [1] predicts that, apart from seven exceptions, each new record occurs at $2p$ with $p$ prime and $p\equiv1\pmod4$. We obtain exact counts for $3^k$ and $2\cdot3^k$. Comparing their growth with upper bounds at $2p$ rules out any finite exception list under three counting conventions. Separately, an exhaustive computation certifies a record at $1458$. The classical question over the integers remains open in this work.
 \topic{1\quad What constitutes a record?}
@@ -70,7 +70,7 @@ Modulo 3 the only squares are 0 and 1. Opposite cells sum to $2e$, forcing all c
 \heading{3}{Exact enumeration of the two families}
 A center zero modulo $3^k$ forces the whole component to vanish by descent, leaving at most two distinct entries. Otherwise write its valuation as $2j<k$. Descent shows that $a,b$ must be multiples of $3^{2j+1}$. This suffices for the square condition since division by $3^{2j}$ leaves every entry congruent to 1 modulo 3. Modulo 2 both residues are squares.
 
-For $2\cdot3^k$, each valuation gives one center per parity in $E(n)$, represented by divisors $3^j$ and $2\cdot3^j$. For $3^k$ there is only the first. A multiplier fixing the center equals 1 modulo $3^{k-2j}$, so it fixes all entries; it also fixes their parities. Distinct valuations and parities cannot be identified. The extra divisors giving zero in the 3-component contribute nothing. Thus all three counts agree.
+For $2\cdot3^k$, each valuation gives one center per parity in $E(n)$, represented by divisors $3^j$ and $2\cdot3^j$. For $3^k$ there is only the first. A multiplier fixing the center equals 1 modulo $3^{k-2j}$, so it fixes all entries. It also fixes their parities. Distinct valuations and parities cannot be identified. The extra divisors giving zero in the 3-component contribute nothing. Thus all three counts agree.
 \topic{Doubled family}
 Put $h=3^{k-2j-1}$. Cancel the common factor $3^{2j+1}$ in the offset distinctness test, leaving modulus $2h$. If $h=1$ no array works. Otherwise, reuse $a,b$ for the reduced offsets, with $0<b<a<h$. The sign classes of $a,b,a+b,a-b$ must be distinct and avoid $0,h$. Pairwise comparison yields the following exclusions.
 \begin{center}
@@ -137,13 +137,13 @@ These are growth constants for counts along subsequences. They do not measure th
 At $1458=2\cdot3^6$, equation (1) gives $240^2+24^2+0^2=58{,}176$. For all $2\le n<1458$ the maximum of both $B$ and $C$ is $32{,}460$ at $1402$, bounding every earlier $A$ as well. Therefore 1458 is a strict record for all three counts. It lies outside $\mathcal P$ since $729$ is composite.
 
 Run \texttt{python3 verify.py} with \texttt{counts.csv} in the same directory [3]. The script compares corner reconstruction and offset enumeration at every divisor center. Both use the same parameterization. The finite checks cannot establish the asymptotic result on their own.
-\topic{References and disclosure}
+\topic{References}
 {\small
 [1] O. M. Cain. \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}. \href{https://arxiv.org/abs/1908.03236v2}{arXiv:1908.03236v2} (2019), pp.~13--14, Algorithm 8.1 and Conjecture 9.2.
 
 [2] R. Lidl and H. Niederreiter. \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997. See Theorem 5.41 for the multiplicative character bound.
 
-[3] S. C. Snelling. \href{\repo/tree/v1.0.0}{Research materials, version 1.0.0}. AXEZENT AI Research. The centered differences build on the \href{https://github.com/shawncalvinsnelling/axz-research-atlas/blob/main/PROVED_RESULTS.md}{AXZ Research Atlas}.
+[3] S. C. Snelling. \href{\repo/tree/v1.0.1}{Research materials, version 1.0.1}. AXEZENT AI Research. The centered differences build on the \href{https://github.com/shawncalvinsnelling/axz-research-atlas/blob/main/PROVED_RESULTS.md}{AXZ Research Atlas}.
 
-OpenAI ChatGPT/Codex assisted with the derivations, writing, programming and computation. Historical priority and independent peer review are unconfirmed.}
+\textbf{Research methods.} Shawn Calvin Snelling led the research using AXEZENT's AI tools, algorithms and research frameworks. AI assistance included mathematical derivations, manuscript preparation and computational verification.}
 \end{document}

@@ -1,7 +1,7 @@
 # Infinitely many exceptional record moduli for magic squares of squares
 
 **Shawn Calvin Snelling · AXEZENT AI Research**  
-Research preprint for independent review. The project uses the [AXZ centered difference construction](https://github.com/shawncalvinsnelling/axz-research-atlas/blob/main/PROVED_RESULTS.md). OpenAI ChatGPT/Codex assisted with deriving the arguments, drafting the text and writing and running the code. No priority or peer review is claimed.
+Preprint 1.0.1 · [Typeset paper](manuscript.pdf) · [Verification data](counts.csv) · [Citation](CITATION.cff)
 
 ## Question and conventions
 
@@ -93,3 +93,7 @@ For any of the three counts and X=2·3^k, the maximum over allowed indices 2p �
 ## Finite verification of 1458
 
 At 1458 the formula yields 240²+24²+0² = 58176. For 2 ≤ n < 1458 the maximum C(n) is 32460 at n=1402, as checked by the two methods in [verify.py](verify.py). B(n) has the same earlier maximum. Therefore all earlier A(n) are at most 32460. The proof concerns modular squares only. It makes no assertion about a magic square of nine distinct integer squares, global novelty or publication status.
+
+## Research methods
+
+Shawn Calvin Snelling led the research using AXEZENT’s AI tools, algorithms and research frameworks. AI assistance included mathematical derivations, manuscript preparation and computational verification. The [AXZ Research Atlas](https://github.com/shawncalvinsnelling/axz-research-atlas/blob/main/PROVED_RESULTS.md) describes the centered difference construction.
