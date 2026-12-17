@@ -4,6 +4,8 @@
 
 Research preprint · [Version 1.0.1](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.1) · Independent review invited
 
+[![DOI 10.5281/zenodo.25304367](https://zenodo.org/badge/DOI/10.5281/zenodo.25304367.svg)](https://doi.org/10.5281/zenodo.25304367)
+
 [Read the PDF](manuscript.pdf) · [Read online](manuscript.md) · [View LaTeX source](manuscript.tex) · [Cite this work](CITATION.cff)
 
 A modulus sets a **strict record** when it admits more magic squares of nine distinct square residues than every smaller modulus, using the same counting rule throughout. [Cain’s Conjecture 9.2](https://arxiv.org/pdf/1908.03236v2#page=14) predicts that, apart from seven exceptions, every record has the form 2p with p prime and p ≡ 1 (mod 4).
@@ -47,8 +49,16 @@ For smaller moduli, B and C both reach their maximum of 32,460 at 1402. That bou
 
 The central interpretive question is how Cain’s scaling convention relates to Algorithm 8.1. The [review discussion](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/issues/1) also invites checks of the stabilizers, collision counts and Fourier bound. Please identify the version and section reviewed.
 
-## Research methods and citation
+## Research methods
 
 Shawn Calvin Snelling led the research using AXEZENT’s AI tools, algorithms and research frameworks. AI assistance included mathematical derivations, manuscript preparation and computational verification.
 
-Snelling, Shawn Calvin (2026). *Infinitely many exceptional record moduli for magic squares of squares*. AXEZENT AI Research, [preprint v1.0.1](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/releases/tag/v1.0.1).
+## Cite this preprint
+
+Snelling, S. C. (2026). *Infinitely Many Exceptional Record Moduli for Magic Squares of Squares* (Version 1.0.1) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25304367
+
+Use the DOI above for this version. The [all-versions DOI](https://doi.org/10.5281/zenodo.25304366) resolves to the latest version. [Author ORCID](https://orcid.org/0009-0009-3605-7109)
+
+## Companion paper
+
+[A Classification of Parker Residue Rings](https://doi.org/10.5281/zenodo.25323039) presents a computer-assisted classification addressing Cain’s Conjectures 9.3 and 9.4 on the largest odd and overall Parker moduli. [Verification code and data](https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings)
