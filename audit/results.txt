@@ -1,0 +1,8 @@
+n, (A,B,C), earlier (maximum, modulus) per convention: 486 (6120, 6120, 6120) [(744, 243), (3860, 482), (3860, 482)]
+n, (A,B,C), earlier (maximum, modulus) per convention: 1458 (58176, 58176, 58176) [(15004, 1250), (32460, 1402), (32460, 1402)]
+29 (1, 7, 7)
+362 (144, 2256, 2256)
+386 (192, 2260, 2260)
+1250 (15004, 21884, 31884)
+1402 (1836, 32460, 32460)
+All 1457 rows agree for B and C. All 12 family values agree for A, B and C.

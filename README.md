@@ -22,6 +22,10 @@ Cain’s table includes 486, which is missing from the exception list. **Could a
 
 The growth argument does not require every doubled power of three to set a record. Determining which ones do is a separate question.
 
+## Proof audit and Lean 4
+
+The [audit report](audit/README.md) reviews the written argument and documents the [Python checks](audit/check.py), [Lean proofs and finite checks](audit/Proof.lean), and [run log](audit/run.log). Lean checks the two finite records for the implemented B and C counts. The infinitude theorem in Lean is conditional on the counting estimates detailed in the audit.
+
 ## Reproduce the finite calculation
 
 Keep [verify.py](verify.py) and [counts.csv](counts.csv) in the same directory. From that directory, run the following command with Python 3.9 or later. The verifier uses only the standard library.
